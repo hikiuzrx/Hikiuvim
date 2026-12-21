@@ -1,3 +1,3 @@
 require('lualine').setup {
-  options = { theme = 'poimandres' } -- Matches your colorscheme
+  options = { theme = 'oxocarbon' } -- Matches your colorscheme
 }
