@@ -1,7 +1,7 @@
 require("conform").setup({
     formatters_by_ft = {
         lua        = { "stylua" },
-        go         = { "gofmt" },
+        go         = { "goimports", "gofmt" },
         python     = { "black" },
         javascript = { "prettier" },
         typescript = { "prettier" },

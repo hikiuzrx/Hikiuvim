@@ -1,38 +1,46 @@
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
-local lspconfig = require('lspconfig')
 local mason_lsp = require("mason-lspconfig")
 local uv = vim.loop
 
 require("mason").setup()
+
+-- mason-lspconfig v2 dropped `handlers`: installed servers are auto-enabled via
+-- vim.lsp.enable(), so per-server options go through vim.lsp.config().
+vim.lsp.config("*", { capabilities = capabilities })
+
+local venv_path = vim.fn.getcwd() .. "/.venv/bin/python3"
+if uv.fs_stat(venv_path) then
+    vim.lsp.config("pyright", { settings = { python = { pythonPath = venv_path } } })
+end
+
+vim.lsp.config("zls", {
+    settings = {
+        zls = {
+            enable_inlay_hints = true,
+            enable_snippets = true,
+            warn_style = true,
+        }
+    }
+})
+
+-- Compose files: docker_compose_language_service only attaches to the
+-- `yaml.docker-compose` filetype (yamlls still attaches since it matches yaml.*).
+vim.filetype.add({
+    pattern = {
+        ["docker%-compose.*%.ya?ml"] = "yaml.docker-compose",
+        ["compose.*%.ya?ml"] = "yaml.docker-compose",
+    },
+})
+vim.lsp.config("yamlls", {
+    filetypes = { "yaml", "yaml.docker-compose", "yaml.gitlab" },
+})
+
 mason_lsp.setup({
     ensure_installed = {
         "clangd", "gopls", "pyright", "ts_ls", "jdtls",
         "lua_ls", "html", "cssls", "emmet_ls", "dockerls",
+        "docker_compose_language_service",
         "yamlls", "prismals", "sqls", "zls"
-    },
-    handlers = {
-        function(server_name)
-            local opts = { capabilities = capabilities }
-
-            if server_name == "pyright" then
-                local venv_path = vim.fn.getcwd() .. "/.venv/bin/python3"
-                if uv.fs_stat(venv_path) then
-                    opts.settings = { python = { pythonPath = venv_path } }
-                end
-            end
-
-            if server_name == "zls" then
-                opts.settings = {
-                    zls = {
-                        enable_inlay_hints = true,
-                        enable_snippets = true,
-                        warn_style = true,
-                    }
-                }
-            end
-
-            lspconfig[server_name].setup(opts)
-        end,
     },
 })
 
