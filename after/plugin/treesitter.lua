@@ -23,7 +23,7 @@ ts.setup {
         "lua", "vimdoc", "javascript", "typescript",
         "python", "rust", "go", "html", "css", "tsx",
         "markdown", "markdown_inline", "json", "bash", "vim",
-        "yaml"
+        "yaml", "dockerfile"
     },
 
     -- Install parsers synchronously (only applied to `ensure_installed`)

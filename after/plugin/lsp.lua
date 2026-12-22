@@ -23,12 +23,17 @@ vim.lsp.config("zls", {
     }
 })
 
--- Compose files: docker_compose_language_service only attaches to the
+-- Docker files. Compose: docker_compose_language_service only attaches to the
 -- `yaml.docker-compose` filetype (yamlls still attaches since it matches yaml.*).
 vim.filetype.add({
     pattern = {
         ["docker%-compose.*%.ya?ml"] = "yaml.docker-compose",
         ["compose.*%.ya?ml"] = "yaml.docker-compose",
+        -- Neovim only knows capitalised `Dockerfile.*`; lowercase `dockerfile.dev`
+        -- would otherwise fall through to `conf` and get no dockerls.
+        ["[Dd]ockerfile[%.%-_].+"] = "dockerfile",
+        [".+%.[Dd]ockerfile"] = "dockerfile",
+        ["[Cc]ontainerfile.*"] = "dockerfile",
     },
 })
 vim.lsp.config("yamlls", {
