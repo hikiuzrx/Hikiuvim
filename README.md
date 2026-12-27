@@ -1,7 +1,55 @@
-# HIKIUVIM
+<div align="center">
+
+<img src="assets/header.svg" alt="HIKIUVIM" width="100%"/>
+
+<br/>
+
+![Neovim](https://img.shields.io/badge/Neovim-0.9%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white&labelColor=161616)
+![Lua](https://img.shields.io/badge/Made%20with-Lua-be95ff?style=for-the-badge&logo=lua&logoColor=white&labelColor=161616)
+![lazy.nvim](https://img.shields.io/badge/lazy.nvim-34%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
+![Theme](https://img.shields.io/badge/theme-oxocarbon-ff7eb6?style=for-the-badge&labelColor=161616)
 
 Personal Neovim configuration built on [lazy.nvim](https://github.com/folke/lazy.nvim).  
 Theme: [oxocarbon.nvim](https://github.com/nyoom-engineering/oxocarbon.nvim) · Leader: `Space`
+
+</div>
+
+---
+
+## Showcase
+
+<div align="center">
+
+<img src="assets/demo.gif" alt="HIKIUVIM live session: dashboard, telescope, nvim-tree, which-key, live grep, terminal" width="100%"/>
+
+<sub>Dashboard → Telescope find files → nvim-tree + LSP → which-key → live grep → toggleterm</sub>
+
+</div>
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/dashboard.png" alt="Alpha dashboard"/><p align="center"><b>Alpha dashboard</b></p></td>
+    <td width="50%"><img src="assets/editor.png" alt="Editor with nvim-tree, LSP diagnostics and git blame"/><p align="center"><b>Editor · nvim-tree · LSP · git blame</b></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/telescope.png" alt="Telescope find files"/><p align="center"><b>Telescope find files</b></p></td>
+    <td width="50%"><img src="assets/grep.png" alt="Telescope live grep"/><p align="center"><b>Live grep with preview</b></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/whichkey.png" alt="which-key popup"/><p align="center"><b>which-key leader menu</b></p></td>
+    <td width="50%"><img src="assets/terminal.png" alt="ToggleTerm under a markview-rendered README"/><p align="center"><b>toggleterm · markview</b></p></td>
+  </tr>
+</table>
+
+### Under the hood
+
+What happens between typing `nvim` and seeing the dashboard:
+
+<div align="center">
+<img src="assets/boot-flow.svg" alt="Startup sequence: init.lua → lua/hiki/init.lua → options, lazy, remap, colors → after/plugin configs → dashboard" width="100%"/>
+</div>
+
+> The demo GIF and screenshots are recorded from this exact config with [VHS](https://github.com/charmbracelet/vhs) — the recording script is [`assets/demo.tape`](assets/demo.tape).
 
 ---
 
@@ -52,6 +100,7 @@ Mason auto-installs all declared language servers. You can also open the install
 nvim/
 ├── init.lua                     # Entry point — sets leader, enables colors, loads hiki module
 ├── colors.lua                   # Standalone colorscheme loader (also loaded via hiki)
+├── assets/                      # README header, screenshots, demo GIF + VHS tape
 ├── lua/hiki/
 │   ├── init.lua                 # Loads options, lazy, remap, colors in order
 │   ├── lazy.lua                 # All plugin declarations (lazy.nvim)
