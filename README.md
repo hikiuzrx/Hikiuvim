@@ -26,20 +26,21 @@ Theme: [oxocarbon.nvim](https://github.com/nyoom-engineering/oxocarbon.nvim) · 
 
 </div>
 
-<table>
-  <tr>
-    <td width="50%"><img src="assets/dashboard.png" alt="Alpha dashboard"/><p align="center"><b>Alpha dashboard</b></p></td>
-    <td width="50%"><img src="assets/editor.png" alt="Editor with nvim-tree, LSP diagnostics and git blame"/><p align="center"><b>Editor · nvim-tree · LSP · git blame</b></p></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/telescope.png" alt="Telescope find files"/><p align="center"><b>Telescope find files</b></p></td>
-    <td width="50%"><img src="assets/grep.png" alt="Telescope live grep"/><p align="center"><b>Live grep with preview</b></p></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/whichkey.png" alt="which-key popup"/><p align="center"><b>which-key leader menu</b></p></td>
-    <td width="50%"><img src="assets/terminal.png" alt="ToggleTerm under a markview-rendered README"/><p align="center"><b>toggleterm · markview</b></p></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/deck-core.png" alt="Alpha dashboard in front, with the editor and Telescope fanned out behind it" width="100%"/>
+</p>
+<p align="center">
+  <sub>✦ <b>Alpha dashboard</b> &nbsp;·&nbsp; <b>Editor</b> with nvim-tree, LSP and inline git blame &nbsp;·&nbsp; <b>Telescope</b> with preview</sub>
+</p>
+
+<br/>
+
+<p align="center">
+  <img src="assets/deck-flow.png" alt="which-key leader menu in front, with toggleterm and live grep fanned out behind it" width="100%"/>
+</p>
+<p align="center">
+  <sub>✦ <b>which-key</b> leader menu &nbsp;·&nbsp; <b>toggleterm</b> &nbsp;·&nbsp; <b>live grep</b> across the project</sub>
+</p>
 
 ### Under the hood
 
