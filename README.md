@@ -4,7 +4,7 @@
 
 <br/>
 
-![Neovim](https://img.shields.io/badge/Neovim-0.9%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white&labelColor=161616)
+![Neovim](https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white&labelColor=161616)
 ![Lua](https://img.shields.io/badge/Made%20with-Lua-be95ff?style=for-the-badge&logo=lua&logoColor=white&labelColor=161616)
 ![lazy.nvim](https://img.shields.io/badge/lazy.nvim-34%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
 ![Theme](https://img.shields.io/badge/theme-oxocarbon-ff7eb6?style=for-the-badge&labelColor=161616)
@@ -53,44 +53,65 @@ What happens between typing `nvim` and seeing the dashboard:
 
 ---
 
-## Requirements
+## Quick Install
 
-- **Neovim** >= 0.9
-- **Git** (for lazy.nvim bootstrap and telescope git integration)
-- **A Nerd Font** (for icons in alpha, lualine, nvim-tree, telescope)
-- **`ripgrep`** — required for telescope live grep (`brew install ripgrep`)
-- **Node.js** — required by several LSP servers (`ts_ls`, `html`, `cssls`, etc.)
-- **`trash`** — optional, for nvim-tree trash support (`brew install trash`)
-- **Kitty terminal** — optional, for inline markdown images (uses the Kitty graphics protocol)
-- **ImageMagick** (`magick`) — optional, image processing for `image.nvim` (`brew install imagemagick`)
-- **`mmdc`** — optional, renders mermaid diagrams (`npm i -g @mermaid-js/mermaid-cli`)
-
----
-
-## Installation
+One command installs everything (dependencies, Nerd Font, config, plugins) on **macOS** (Homebrew) or **Linux** (apt / pacman / dnf):
 
 ```bash
-# Back up any existing config
-mv ~/.config/nvim ~/.config/nvim.bak
+curl -fsSL https://raw.githubusercontent.com/hikiuzrx/Hikiuvim/master/install.sh | bash
+```
 
-# Clone this config
-git clone https://github.com/hikiuzrx/nvim ~/.config/nvim
+Want the optional extras too (inline images, mermaid diagrams, trash support)?
 
-# Open Neovim — lazy.nvim bootstraps itself automatically
+```bash
+curl -fsSL https://raw.githubusercontent.com/hikiuzrx/Hikiuvim/master/install.sh | bash -s -- --full
+```
+
+The script:
+
+1. Installs `git`, `ripgrep`, `node` and Neovim **0.11+** (falls back to the official release on distros with an old package).
+2. Installs the **JetBrainsMono Nerd Font**. Set it as your terminal font to see icons.
+3. Backs up any existing `~/.config/nvim` (plus its data, state and cache) to `*.bak.<timestamp>`.
+4. Clones this repo and runs `:Lazy sync` headlessly, so the first `nvim` launch is ready to go.
+
+Language servers install automatically through Mason on first launch (watch the fidget spinner or open `:Mason`).
+
+| Flag | Effect |
+|------|--------|
+| `--full` | Also install ImageMagick, `trash`, and `mermaid-cli` |
+| `--no-deps` | Skip package installs, only set up the config |
+| `--no-font` | Skip the Nerd Font install |
+
+Already installed? Re-running the script pulls the latest version.
+
+<details>
+<summary><b>Manual install</b></summary>
+
+<br/>
+
+| | Requirement | Why | macOS | Debian / Ubuntu |
+|---|---|---|---|---|
+| ✅ | **Neovim ≥ 0.11** | uses `vim.lsp.config` | `brew install neovim` | [release tarball](https://github.com/neovim/neovim/releases) |
+| ✅ | **Git** | lazy.nvim bootstrap, telescope git | `brew install git` | `apt install git` |
+| ✅ | **ripgrep** | telescope live grep | `brew install ripgrep` | `apt install ripgrep` |
+| ✅ | **Node.js** | `ts_ls`, `html`, `cssls`, … | `brew install node` | `apt install nodejs npm` |
+| ✅ | **C compiler** | treesitter parsers | Xcode CLT | `apt install build-essential` |
+| ✅ | **Nerd Font** | icons everywhere | `brew install --cask font-jetbrains-mono-nerd-font` | [nerdfonts.com](https://www.nerdfonts.com/font-downloads) |
+| ➕ | **ImageMagick** | `image.nvim` processing | `brew install imagemagick` | `apt install imagemagick` |
+| ➕ | **mmdc** | mermaid diagrams | `npm i -g @mermaid-js/mermaid-cli` | same |
+| ➕ | **trash** | nvim-tree trash | `brew install trash` | `apt install trash-cli` |
+| ➕ | **Kitty** | inline markdown images | [kitty](https://sw.kovidgoyal.net/kitty/) | same |
+
+✅ required · ➕ optional
+
+```bash
+mv ~/.config/nvim ~/.config/nvim.bak          # back up any existing config
+git clone https://github.com/hikiuzrx/Hikiuvim ~/.config/nvim
+nvim --headless "+Lazy! sync" +qa             # install plugins
 nvim
 ```
 
-On first launch, lazy.nvim clones itself and installs all plugins. After that:
-
-```vim
-:Lazy sync
-```
-
-Mason auto-installs all declared language servers. You can also open the installer UI manually:
-
-```vim
-:Mason
-```
+</details>
 
 ---
 
@@ -489,7 +510,7 @@ On startup, if a `.env` file exists in the project root, its variables are loade
 
 ## First Launch
 
-1. Clone the repo as shown in [Installation](#installation).
+1. Run the [Quick Install](#quick-install) script (or follow the manual steps).
 2. Open Neovim — lazy.nvim bootstraps and installs all plugins automatically.
 3. Run `:Lazy sync` if anything is missing.
 4. LSP servers install via mason. Track progress with `:Mason` or watch the fidget spinner.
