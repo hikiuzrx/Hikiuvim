@@ -1,6 +1,6 @@
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 local mason_lsp = require("mason-lspconfig")
-local uv = vim.loop
+local uv = vim.uv
 
 require("mason").setup()
 
@@ -12,6 +12,21 @@ local venv_path = vim.fn.getcwd() .. "/.venv/bin/python3"
 if uv.fs_stat(venv_path) then
     vim.lsp.config("pyright", { settings = { python = { pythonPath = venv_path } } })
 end
+
+-- Teach lua_ls about Neovim's runtime so `vim` isn't flagged as an undefined global.
+vim.lsp.config("lua_ls", {
+    settings = {
+        Lua = {
+            runtime = { version = "LuaJIT" },
+            diagnostics = { globals = { "vim" } },
+            workspace = {
+                checkThirdParty = false,
+                library = { vim.env.VIMRUNTIME, "${3rd}/luv/library" },
+            },
+            telemetry = { enable = false },
+        },
+    },
+})
 
 vim.lsp.config("zls", {
     settings = {
