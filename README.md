@@ -33,24 +33,15 @@ Theme: [oxocarbon.nvim](https://github.com/nyoom-engineering/oxocarbon.nvim) · 
   <sub>✦ <b>Alpha dashboard</b> &nbsp;·&nbsp; <b>Editor</b> with nvim-tree, LSP and inline git blame &nbsp;·&nbsp; <b>Telescope</b> with preview</sub>
 </p>
 
-<br/>
+
+---
+
+## Workflow
 
 <p align="center">
-  <img src="assets/deck-flow.png" alt="which-key leader menu in front, with toggleterm and live grep fanned out behind it" width="100%"/>
-</p>
-<p align="center">
-  <sub>✦ <b>which-key</b> leader menu &nbsp;·&nbsp; <b>toggleterm</b> &nbsp;·&nbsp; <b>live grep</b> across the project</sub>
+  <img src="assets/feature-flow.png" alt="Workflow: which-key, live grep and toggleterm windows stacked on the right, with a title and keymap list on the left" width="100%"/>
 </p>
 
-### Under the hood
-
-What happens between typing `nvim` and seeing the dashboard:
-
-<div align="center">
-<img src="assets/boot-flow.svg" alt="Startup sequence: init.lua → lua/hiki/init.lua → options, lazy, remap, colors → after/plugin configs → dashboard" width="100%"/>
-</div>
-
-> The demo GIF and screenshots are recorded from this exact config with [VHS](https://github.com/charmbracelet/vhs) — the recording script is [`assets/demo.tape`](assets/demo.tape).
 
 ---
 
@@ -114,79 +105,23 @@ nvim
 
 </details>
 
----
-
-## File Structure
-
-```
-nvim/
-├── init.lua                     # Entry point — sets leader, enables colors, loads hiki module
-├── colors.lua                   # Standalone colorscheme loader (also loaded via hiki)
-├── assets/                      # README header, screenshots, demo GIF + VHS tape
-├── lua/hiki/
-│   ├── init.lua                 # Loads options, lazy, remap, colors in order
-│   ├── lazy.lua                 # All plugin declarations (lazy.nvim)
-│   ├── remap.lua                # Global keymaps
-│   ├── options.lua              # Core editor settings (tabs, search, clipboard, etc.)
-│   ├── colors.lua               # Colorscheme + transparent background
-│   └── treesitter.lua           # Treesitter module (loaded via lazy build)
-└── after/plugin/                # Per-plugin configuration, loaded after plugins initialize
-    ├── alpha.lua                # Dashboard layout and buttons
-    ├── autopairs.lua            # Auto-close brackets/quotes
-    ├── cmp.lua                  # Completion engine and sources
-    ├── conform.lua              # Format-on-save configuration
-    ├── discord.lua              # Discord Rich Presence
-    ├── fidget.lua               # LSP progress spinner
-    ├── gitsigns.lua             # Git gutter signs and hunk actions
-    ├── harpoon.lua              # File marks and quick switching
-    ├── lsp.lua                  # Mason + LSP servers + diagnostics
-    ├── lualine.lua              # Status line theme
-    ├── markdown.lua             # In-buffer markdown preview (markview + image + diagram)
-    ├── nvim-tree.lua            # File explorer
-    ├── persistence.lua          # Session save/restore
-    ├── telescope.lua            # Fuzzy finder layout and keymaps
-    ├── terminal.lua             # ToggleTerm + .env loader
-    ├── treesitter.lua           # Parser list and incremental selection
-    ├── undotree.lua             # Undo history visualizer
-    └── whichkey.lua             # Keybinding hint popup
-```
 
 ---
 
-## Editor Settings
+## First Launch
 
-Configured in `lua/hiki/options.lua`:
+1. Run the [Quick Install](#quick-install) script (or follow the manual steps).
+2. Open Neovim — lazy.nvim bootstraps and installs all plugins automatically.
+3. Run `:Lazy sync` if anything is missing.
+4. LSP servers install via mason. Track progress with `:Mason` or watch the fidget spinner.
+5. Install formatters your languages need (e.g. `npm i -g prettier`, `pip install black`).
 
-| Setting | Value | Effect |
-|---------|-------|--------|
-| `number` + `relativenumber` | true | Hybrid line numbers |
-| `tabstop` / `shiftwidth` | 4 | 4-space indentation |
-| `expandtab` | true | Spaces instead of tabs |
-| `smartindent` | true | Context-aware auto-indent |
-| `wrap` | false | No line wrapping |
-| `ignorecase` + `smartcase` | true | Case-insensitive search unless uppercase used |
-| `hlsearch` | false | Don't highlight search matches persistently |
-| `incsearch` | true | Highlight as you type |
-| `termguicolors` | true | Full 24-bit color |
-| `scrolloff` | 8 | Keep 8 lines of context above/below cursor |
-| `signcolumn` | "yes" | Always show sign column (no layout jump) |
-| `updatetime` | 50 | Faster CursorHold events (ms) |
-| `clipboard` | "unnamedplus" | Sync with system clipboard |
-| `undofile` | true | Persistent undo across sessions |
-| `swapfile` / `backup` | false | No swap or backup files |
+To clean up old packer data if migrating from a packer-based config:
 
----
-
-## Colorscheme
-
-`lua/hiki/colors.lua` loads **oxocarbon** with a forced transparent background:
-
-```lua
-vim.api.nvim_set_hl(0, "Normal",      { bg = "none" })
-vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+```bash
+rm -rf ~/.local/share/nvim/site/pack/packer
 ```
 
-The status line uses the `poimandres` lualine theme, which complements the oxocarbon palette.
 
 ---
 
@@ -345,6 +280,7 @@ On startup, if a `.env` file exists in the project root, its variables are loade
 | [mbbill/undotree](https://github.com/mbbill/undotree) | Visual non-linear undo history tree. |
 | [presence.nvim](https://github.com/andweeb/presence.nvim) | Discord Rich Presence — shows file and project in your Discord status. |
 | [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Lua utility library required by telescope, harpoon, and others. |
+
 
 ---
 
@@ -507,18 +443,89 @@ On startup, if a `.env` file exists in the project root, its variables are loade
 | `c` | Edit `init.lua` |
 | `q` | Quit Neovim |
 
+
 ---
 
-## First Launch
+## Under the hood
 
-1. Run the [Quick Install](#quick-install) script (or follow the manual steps).
-2. Open Neovim — lazy.nvim bootstraps and installs all plugins automatically.
-3. Run `:Lazy sync` if anything is missing.
-4. LSP servers install via mason. Track progress with `:Mason` or watch the fidget spinner.
-5. Install formatters your languages need (e.g. `npm i -g prettier`, `pip install black`).
+What happens between typing `nvim` and seeing the dashboard:
 
-To clean up old packer data if migrating from a packer-based config:
+<div align="center">
+<img src="assets/boot-flow.svg" alt="Startup sequence: init.lua → lua/hiki/init.lua → options, lazy, remap, colors → after/plugin configs → dashboard" width="100%"/>
+</div>
 
-```bash
-rm -rf ~/.local/share/nvim/site/pack/packer
+> The demo GIF and screenshots are recorded from this exact config with [VHS](https://github.com/charmbracelet/vhs) — the recording script is [`assets/demo.tape`](assets/demo.tape).
+
+### File Structure
+
 ```
+nvim/
+├── init.lua                     # Entry point — sets leader, enables colors, loads hiki module
+├── colors.lua                   # Standalone colorscheme loader (also loaded via hiki)
+├── assets/                      # README header, screenshots, demo GIF + VHS tape
+├── lua/hiki/
+│   ├── init.lua                 # Loads options, lazy, remap, colors in order
+│   ├── lazy.lua                 # All plugin declarations (lazy.nvim)
+│   ├── remap.lua                # Global keymaps
+│   ├── options.lua              # Core editor settings (tabs, search, clipboard, etc.)
+│   ├── colors.lua               # Colorscheme + transparent background
+│   └── treesitter.lua           # Treesitter module (loaded via lazy build)
+└── after/plugin/                # Per-plugin configuration, loaded after plugins initialize
+    ├── alpha.lua                # Dashboard layout and buttons
+    ├── autopairs.lua            # Auto-close brackets/quotes
+    ├── cmp.lua                  # Completion engine and sources
+    ├── conform.lua              # Format-on-save configuration
+    ├── discord.lua              # Discord Rich Presence
+    ├── fidget.lua               # LSP progress spinner
+    ├── gitsigns.lua             # Git gutter signs and hunk actions
+    ├── harpoon.lua              # File marks and quick switching
+    ├── lsp.lua                  # Mason + LSP servers + diagnostics
+    ├── lualine.lua              # Status line theme
+    ├── markdown.lua             # In-buffer markdown preview (markview + image + diagram)
+    ├── nvim-tree.lua            # File explorer
+    ├── persistence.lua          # Session save/restore
+    ├── telescope.lua            # Fuzzy finder layout and keymaps
+    ├── terminal.lua             # ToggleTerm + .env loader
+    ├── treesitter.lua           # Parser list and incremental selection
+    ├── undotree.lua             # Undo history visualizer
+    └── whichkey.lua             # Keybinding hint popup
+```
+
+
+---
+
+## Editor Settings
+
+Configured in `lua/hiki/options.lua`:
+
+| Setting | Value | Effect |
+|---------|-------|--------|
+| `number` + `relativenumber` | true | Hybrid line numbers |
+| `tabstop` / `shiftwidth` | 4 | 4-space indentation |
+| `expandtab` | true | Spaces instead of tabs |
+| `smartindent` | true | Context-aware auto-indent |
+| `wrap` | false | No line wrapping |
+| `ignorecase` + `smartcase` | true | Case-insensitive search unless uppercase used |
+| `hlsearch` | false | Don't highlight search matches persistently |
+| `incsearch` | true | Highlight as you type |
+| `termguicolors` | true | Full 24-bit color |
+| `scrolloff` | 8 | Keep 8 lines of context above/below cursor |
+| `signcolumn` | "yes" | Always show sign column (no layout jump) |
+| `updatetime` | 50 | Faster CursorHold events (ms) |
+| `clipboard` | "unnamedplus" | Sync with system clipboard |
+| `undofile` | true | Persistent undo across sessions |
+| `swapfile` / `backup` | false | No swap or backup files |
+
+
+---
+
+## Colorscheme
+
+`lua/hiki/colors.lua` loads **oxocarbon** with a forced transparent background:
+
+```lua
+vim.api.nvim_set_hl(0, "Normal",      { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+```
+
+The status line uses the `poimandres` lualine theme, which complements the oxocarbon palette.
