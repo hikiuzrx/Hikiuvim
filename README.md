@@ -6,7 +6,7 @@
 
 ![Neovim](https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white&labelColor=161616)
 ![Lua](https://img.shields.io/badge/Made%20with-Lua-be95ff?style=for-the-badge&logo=lua&logoColor=white&labelColor=161616)
-![lazy.nvim](https://img.shields.io/badge/lazy.nvim-37%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
+![lazy.nvim](https://img.shields.io/badge/lazy.nvim-41%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
 ![Theme](https://img.shields.io/badge/theme-oxocarbon-ff7eb6?style=for-the-badge&labelColor=161616)
 
 Personal Neovim configuration built on [lazy.nvim](https://github.com/folke/lazy.nvim).  
@@ -215,8 +215,31 @@ Formatters must be installed separately (e.g. `npm i -g prettier`, `pip install 
 
 | Plugin | Purpose |
 |--------|---------|
-| [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine with a Rust fuzzy matcher (typo-tolerant). Sources: LSP, paths, snippets, buffer words. Shows a docs panel, signature help (`<C-k>`), ghost text, kind icons, and completes `:` commands too. |
-| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection for most languages, expanded by blink.cmp. |
+| [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine with a Rust fuzzy matcher (typo-tolerant). Ranks exact matches first, then fuzzy score boosted by **frecency** (items you pick often float up) and **proximity** (words near the cursor). Shows a docs panel, signature help (`<C-k>`), ghost text, and completes `:` commands too. |
+| [colorful-menu.nvim](https://github.com/xzbdmw/colorful-menu.nvim) | Menu items show the full signature with real syntax highlighting, VS Code style. |
+| [lazydev.nvim](https://github.com/folke/lazydev.nvim) | Exact Neovim and plugin API completion/types when editing Lua (this config). |
+| [blink-ripgrep.nvim](https://github.com/mikavilpas/blink-ripgrep.nvim) | Words from the whole project (git grep / ripgrep), with a preview of where they're used. Kicks in after 4 characters, ranked below local words. |
+| [blink-cmp-git](https://github.com/Kaiser-Yang/blink-cmp-git) | In commit messages and PR bodies: `:` commits, `#` issues & PRs, `@` mentions (via `gh`). |
+| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection for most languages. Hidden right after `.`/`:` so member lists stay clean. |
+
+<details>
+<summary><b>How completion is ranked</b></summary>
+
+<br/>
+
+| Priority | Source | Shown as |
+|----------|--------|----------|
+| 1 | lazydev (Lua only) | `[LazyDev]` |
+| 2 | Git (commit/PR buffers only) | `[Git]` |
+| 3 | Language server | `[LSP]` |
+| 4 | File paths | `[Path]` |
+| 5 | Snippets | `[Snippets]` |
+| 6 | Words in open windows | `[Buffer]` |
+| 7 | Words anywhere in the project | `[Project]` |
+
+Within that, an exact match always wins, then the fuzzy score (plus frecency and proximity boosts). Accepting in the middle of a word replaces the whole word.
+
+</details>
 
 ---
 
@@ -534,7 +557,7 @@ nvim/
     ├── alpha.lua                # Dashboard layout and buttons
     ├── animate.lua              # Animated cursor (smear) + smooth scroll/resize
     ├── autopairs.lua            # Auto-close brackets/quotes
-    ├── completion.lua           # blink.cmp completion, docs, signature help
+    ├── completion.lua           # blink.cmp: sources, ranking, menu, docs, signature help
     ├── conform.lua              # Format-on-save configuration
     ├── discord.lua              # Discord Rich Presence
     ├── fidget.lua               # LSP progress spinner
