@@ -27,7 +27,7 @@ local animate = require("mini.animate")
 animate.setup({
     cursor = { enable = false },
     scroll = {
-        timing = animate.gen_timing.cubic({ duration = 1000, unit = "total" }),
+        timing = animate.gen_timing.cubic({ duration = 250, unit = "total" }),
         -- don't animate single-line scrolls (mouse wheel, j/k at screen edge)
         subscroll = animate.gen_subscroll.equal({
             predicate = function(total_scroll) return total_scroll > 1 end,

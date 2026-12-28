@@ -5,7 +5,12 @@
 #   curl -fsSL https://raw.githubusercontent.com/hikiuzrx/Hikiuvim/master/install.sh | bash
 #   curl -fsSL .../install.sh | bash -s -- --full     # also install optional extras
 #
+# By default this installs the latest tagged release (stable, plugin versions pinned
+# by lazy-lock.json). Use --edge to follow the master branch instead.
+#
 # Flags:
+#   --edge       track the master branch instead of the latest release
+#   --version X  install a specific release tag (e.g. v1.0.0)
 #   --full       also install optional extras (ImageMagick, mermaid-cli, trash)
 #   --no-deps    skip dependency installation, only set up the config
 #   --no-font    skip installing the JetBrainsMono Nerd Font
@@ -15,15 +20,18 @@ REPO="https://github.com/hikiuzrx/Hikiuvim.git"
 NVIM_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 MIN_NVIM="0.11.0"
 
-FULL=0; DEPS=1; FONT=1
-for arg in "$@"; do
-  case "$arg" in
+FULL=0; DEPS=1; FONT=1; EDGE=0; VERSION=""
+while [ $# -gt 0 ]; do
+  case "$1" in
     --full) FULL=1 ;;
     --no-deps) DEPS=0 ;;
     --no-font) FONT=0 ;;
-    -h|--help) echo "usage: install.sh [--full] [--no-deps] [--no-font]"; exit 0 ;;
-    *) echo "unknown flag: $arg" >&2; exit 1 ;;
+    --edge) EDGE=1 ;;
+    --version) shift; VERSION="${1:-}"; [ -n "$VERSION" ] || { echo "--version needs a tag" >&2; exit 1; } ;;
+    -h|--help) echo "usage: install.sh [--edge | --version vX.Y.Z] [--full] [--no-deps] [--no-font]"; exit 0 ;;
+    *) echo "unknown flag: $1" >&2; exit 1 ;;
   esac
+  shift
 done
 
 c_pink=$'\033[38;2;255;126;182m'; c_blue=$'\033[38;2;51;177;255m'
@@ -136,22 +144,49 @@ else echo "Neovim $v is too old (need >= $MIN_NVIM)." >&2; exit 1
 fi
 for t in git rg node; do have "$t" && ok "$t" || warn "$t missing"; done
 
+# ---------------------------------------------------------------- version
+latest_release() {
+  git ls-remote --tags --refs "$REPO" 'v*' 2>/dev/null | awk -F/ '{print $3}' | sort -V | tail -1
+}
+if [ "$EDGE" -eq 1 ]; then
+  REF="master"
+elif [ -n "$VERSION" ]; then
+  REF="$VERSION"
+else
+  REF="$(latest_release)"
+  if [ -z "$REF" ]; then warn "no releases found — using master"; REF="master"; EDGE=1; fi
+fi
+
 # ---------------------------------------------------------------- config
-step "Setting up config in $NVIM_DIR"
+step "Setting up HIKIUVIM $REF in $NVIM_DIR"
 if [ -d "$NVIM_DIR/.git" ] && git -C "$NVIM_DIR" remote get-url origin 2>/dev/null | grep -qi hikiuvim; then
-  ok "HIKIUVIM already installed — pulling latest"
-  git -C "$NVIM_DIR" pull --ff-only || warn "could not fast-forward; leaving as is"
+  if [ -n "$(git -C "$NVIM_DIR" status --porcelain)" ]; then
+    warn "you have local changes in $NVIM_DIR — leaving it as is (commit or stash them, then re-run)"
+  elif [ "$EDGE" -eq 1 ]; then
+    git -C "$NVIM_DIR" fetch -q origin master
+    if git -C "$NVIM_DIR" show-ref -q --verify refs/heads/master; then
+      git -C "$NVIM_DIR" checkout -q master && git -C "$NVIM_DIR" merge -q --ff-only FETCH_HEAD \
+        || warn "could not fast-forward master; leaving as is"
+    else
+      git -C "$NVIM_DIR" checkout -q -b master FETCH_HEAD
+    fi
+    ok "updated to latest master"
+  else
+    git -C "$NVIM_DIR" fetch -q --depth 1 origin tag "$REF" && git -C "$NVIM_DIR" checkout -q "$REF"
+    ok "switched to $REF"
+  fi
 else
   stamp="$(date +%Y%m%d-%H%M%S)"
   for d in "$NVIM_DIR" "$HOME/.local/share/nvim" "$HOME/.local/state/nvim" "$HOME/.cache/nvim"; do
     if [ -e "$d" ]; then mv "$d" "$d.bak.$stamp"; warn "backed up $d → $d.bak.$stamp"; fi
   done
-  git clone --depth 1 "$REPO" "$NVIM_DIR"
+  git -c advice.detachedHead=false clone -q --depth 1 --branch "$REF" "$REPO" "$NVIM_DIR"
 fi
 
 # ---------------------------------------------------------------- plugins
 step "Installing plugins (lazy.nvim)"
-nvim --headless "+Lazy! sync" +qa >/dev/null 2>&1 || warn "plugin sync reported errors — run :Lazy inside nvim"
+# restore = install exactly the plugin versions pinned in lazy-lock.json
+nvim --headless "+Lazy! restore" +qa >/dev/null 2>&1 || warn "plugin install reported errors — run :Lazy inside nvim"
 ok "plugins installed (LSP servers install via Mason on first launch)"
 
 printf '\n%s  HIKIUVIM is ready.%s Run %snvim%s\n\n' "$c_pink" "$c_off" "$c_blue" "$c_off"

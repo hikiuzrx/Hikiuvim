@@ -4,6 +4,7 @@
 
 <br/>
 
+[![Release](https://img.shields.io/github/v/release/hikiuzrx/Hikiuvim?style=for-the-badge&color=ff7eb6&labelColor=161616&label=release)](https://github.com/hikiuzrx/Hikiuvim/releases/latest)
 ![Neovim](https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white&labelColor=161616)
 ![Lua](https://img.shields.io/badge/Made%20with-Lua-be95ff?style=for-the-badge&logo=lua&logoColor=white&labelColor=161616)
 ![lazy.nvim](https://img.shields.io/badge/lazy.nvim-41%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
@@ -70,11 +71,16 @@ Language servers install automatically through Mason on first launch (watch the 
 
 | Flag | Effect |
 |------|--------|
+| *(none)* | Install the [latest release](https://github.com/hikiuzrx/Hikiuvim/releases/latest) (stable, plugin versions pinned) |
+| `--edge` | Follow the `master` branch instead (newest changes, may be rough) |
+| `--version vX.Y.Z` | Install a specific release |
 | `--full` | Also install ImageMagick, `trash`, and `mermaid-cli` |
 | `--no-deps` | Skip package installs, only set up the config |
 | `--no-font` | Skip the Nerd Font install |
 
-Already installed? Re-running the script pulls the latest version.
+Already installed? Re-running the script moves you to the latest release (or latest `master` with `--edge`). It won't touch a config with uncommitted local changes.
+
+Every release pins exact plugin versions through `lazy-lock.json`, so if an update breaks something you can go back with `--version <previous tag>`. See the [changelog in Releases](https://github.com/hikiuzrx/Hikiuvim/releases).
 
 <details>
 <summary><b>Manual install</b></summary>
@@ -284,7 +290,7 @@ Configured in `after/plugin/markdown.lua`. Three cooperating layers give a GitHu
 | Plugin | Purpose |
 |--------|---------|
 | [smear-cursor.nvim](https://github.com/sphamba/smear-cursor.nvim) | Animated cursor: the cursor glides to its new position with a short pink trail, on every move (`j`/`k`, jumps, window and buffer switches, insert mode). Tuned for a short tail that doesn't leave afterimages. Toggle with `:SmearCursorToggle`. |
-| [mini.animate](https://github.com/echasnovski/mini.animate) | Smooth scrolling (`<C-d>`, `<C-u>`, search jumps; 1 s ease) and window resize animation (200 ms). Single-line scrolls stay instant. |
+| [mini.animate](https://github.com/echasnovski/mini.animate) | Smooth scrolling (`<C-d>`, `<C-u>`, search jumps; 250 ms ease) and window resize animation (200 ms). Single-line scrolls stay instant. |
 
 <details>
 <summary><b>Tuning the cursor animation</b></summary>
@@ -614,3 +620,14 @@ vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 ```
 
 The status line uses the `poimandres` lualine theme, which complements the oxocarbon palette.
+
+---
+
+## Releasing
+
+Releases are cut from tags. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`…), and the [release workflow](.github/workflows/release.yml) turns the commits since the last tag into grouped release notes ([`cliff.toml`](cliff.toml)).
+
+```bash
+git tag v1.1.0 && git push origin v1.1.0     # GitHub Actions publishes the release
+git cliff --unreleased                       # preview the notes locally (brew install git-cliff)
+```

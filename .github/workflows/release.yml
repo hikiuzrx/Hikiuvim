@@ -1,0 +1,49 @@
+# Publish a GitHub Release whenever a version tag is pushed:
+#   git tag v1.1.0 && git push origin v1.1.0
+# Release notes are generated from conventional commits since the previous tag (cliff.toml).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate release notes
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --latest --strip header
+        env:
+          OUTPUT: NOTES.md
+
+      - name: Create release (skipped if it already exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, leaving it untouched."
+            exit 0
+          fi
+          {
+            cat NOTES.md
+            echo
+            echo "### Install"
+            echo
+            echo '```bash'
+            echo 'curl -fsSL https://raw.githubusercontent.com/hikiuzrx/Hikiuvim/master/install.sh | bash'
+            echo '```'
+            echo
+            echo "Pin this exact version with \`... | bash -s -- --version $TAG\`."
+          } > BODY.md
+          gh release create "$TAG" --title "HIKIUVIM $TAG" --notes-file BODY.md --verify-tag
