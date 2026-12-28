@@ -5,7 +5,9 @@
 name: PR title
 
 on:
-  pull_request_target:
+  # Plain pull_request (not pull_request_target): the title comes from the event payload,
+  # so no privileged token is needed, and it also runs for Dependabot PRs.
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
