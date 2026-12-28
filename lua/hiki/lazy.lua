@@ -133,4 +133,7 @@ require("lazy").setup({
     "folke/persistence.nvim",
 }, {
     ui = { border = "rounded" },
+    -- No plugin here needs LuaRocks (image.nvim uses the ImageMagick CLI), and building
+    -- hererocks requires extra system headers, so keep it off for reliable installs.
+    rocks = { enabled = false },
 })
