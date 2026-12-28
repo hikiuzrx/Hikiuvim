@@ -9,6 +9,7 @@
 ![Lua](https://img.shields.io/badge/Made%20with-Lua-be95ff?style=for-the-badge&logo=lua&logoColor=white&labelColor=161616)
 ![lazy.nvim](https://img.shields.io/badge/lazy.nvim-41%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
 ![Theme](https://img.shields.io/badge/theme-oxocarbon-ff7eb6?style=for-the-badge&labelColor=161616)
+[![License](https://img.shields.io/github/license/hikiuzrx/Hikiuvim?style=for-the-badge&color=42be65&labelColor=161616)](LICENSE)
 
 Personal Neovim configuration built on [lazy.nvim](https://github.com/folke/lazy.nvim).  
 Theme: [oxocarbon.nvim](https://github.com/nyoom-engineering/oxocarbon.nvim) · Leader: `Space`
@@ -636,3 +637,9 @@ git cliff --unreleased                       # preview the notes locally (brew i
 ## Contributing
 
 Pull requests are welcome. `master` is protected: changes land through a PR that passes CI (Neovim startup check, installer lint, Conventional Commit title) and gets a maintainer review. Start with [CONTRIBUTING.md](CONTRIBUTING.md); please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 hikiuzrx. Use it, fork it, make it yours; just keep the copyright notice.

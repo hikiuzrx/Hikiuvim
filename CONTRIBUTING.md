@@ -75,6 +75,10 @@ Then actually use your change in a real terminal for a bit, and mention what you
 
 Maintainers cut releases by pushing a tag (`git tag v1.2.0 && git push origin v1.2.0`). Notes are generated from the commit messages on `master`, which is why PR titles matter. Versions follow [SemVer](https://semver.org): fixes bump the patch, features the minor, breaking changes the major.
 
+## License
+
+By submitting a pull request, you agree that your contribution is licensed under the project's [MIT License](LICENSE).
+
 ## Code of conduct
 
 By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
