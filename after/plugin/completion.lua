@@ -129,7 +129,18 @@ require("blink.cmp").setup({
 
     fuzzy = {
         implementation = "prefer_rust_with_warning",
-        sorts = { "exact", "score", "sort_text" },
+        sorts = {
+            -- Exact matches first, except plain text hits from the project search: a
+            -- half-typed word often exists verbatim in some file and would beat real
+            -- LSP results.
+            function(a, b)
+                local ea = a.exact and a.source_id ~= "ripgrep"
+                local eb = b.exact and b.source_id ~= "ripgrep"
+                if ea ~= eb then return ea end
+            end,
+            "score",
+            "sort_text",
+        },
         frecency = { enabled = true },  -- items you pick often float up
         use_proximity = true,           -- words near the cursor score higher
     },

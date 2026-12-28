@@ -5,3 +5,6 @@ parsers/
 # Local files
 .claude/
 .DS_Store
+
+# Raw VHS captures (framed versions live in assets/)
+assets/raw/
