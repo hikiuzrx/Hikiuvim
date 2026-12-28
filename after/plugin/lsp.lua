@@ -1,4 +1,4 @@
-local capabilities = require('cmp_nvim_lsp').default_capabilities()
+local capabilities = require('blink.cmp').get_lsp_capabilities()
 local mason_lsp = require("mason-lspconfig")
 local uv = vim.uv
 
@@ -73,8 +73,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set('n', '<leader>rn',  vim.lsp.buf.rename,       opts)
         vim.keymap.set({ 'n', 'x' }, '<leader>ca', vim.lsp.buf.code_action, opts)
         vim.keymap.set('n', '<leader>d',   vim.diagnostic.open_float, opts)
-        vim.keymap.set('n', '[d',          vim.diagnostic.goto_prev,  opts)
-        vim.keymap.set('n', ']d',          vim.diagnostic.goto_next,  opts)
+        vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end, opts)
+        vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end, opts)
     end,
 })
 

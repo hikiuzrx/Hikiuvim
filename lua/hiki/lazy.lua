@@ -1,5 +1,5 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
     vim.fn.system({
         "git", "clone", "--filter=blob:none",
         "https://github.com/folke/lazy.nvim.git",
@@ -46,12 +46,16 @@ require("lazy").setup({
     "williamboman/mason-lspconfig.nvim",
     "neovim/nvim-lspconfig",
 
-    -- Completion
-    "hrsh7th/nvim-cmp",
-    "hrsh7th/cmp-nvim-lsp",
-    "hrsh7th/cmp-buffer",
-    "hrsh7th/cmp-path",
-    "L3MON4D3/LuaSnip",
+    -- Completion (blink.cmp: fuzzy matching, docs, signature help, ghost text)
+    {
+        "saghen/blink.cmp",
+        version = "1.*", -- release tag => prebuilt fuzzy-matcher binary
+        dependencies = { "rafamadriz/friendly-snippets" },
+    },
+
+    -- Animations
+    "sphamba/smear-cursor.nvim", -- animated cursor trail
+    "echasnovski/mini.animate",  -- smooth scroll, window open/close/resize
 
     -- Treesitter
     { "nvim-treesitter/nvim-treesitter", branch = "master", build = ":TSUpdate" },
@@ -84,6 +88,16 @@ require("lazy").setup({
     -- Git
     "lewis6991/gitsigns.nvim",
     "tpope/vim-fugitive",
+    "sindrets/diffview.nvim",            -- branch compare, file history, 3-way merge
+    {
+        "NeogitOrg/neogit",               -- magit-style git UI + branch graph
+        dependencies = { "nvim-lua/plenary.nvim", "sindrets/diffview.nvim" },
+    },
+    { "akinsho/git-conflict.nvim", version = "*" }, -- inline conflict resolution
+    {
+        "pwntester/octo.nvim",            -- GitHub PRs & reviews (uses `gh`)
+        dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+    },
 
     -- Terminal
     { "akinsho/toggleterm.nvim", version = "*" },
