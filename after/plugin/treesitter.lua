@@ -2,7 +2,9 @@ local status, ts = pcall(require, "nvim-treesitter.configs") -- Note: .configs i
 if not status then return end
 
 -- 1. Setup the Parser Path
-local parser_path = vim.fn.stdpath("config") .. "/parsers"
+-- Parsers are compiled per machine (they're native binaries), so they live in the
+-- data dir, not in this repo: ~/.local/share/nvim/treesitter-parsers
+local parser_path = vim.fn.stdpath("data") .. "/treesitter-parsers"
 
 -- Ensure the directory exists so Neovim doesn't complain
 if vim.fn.isdirectory(parser_path) == 0 then
@@ -26,8 +28,9 @@ ts.setup {
         "yaml", "dockerfile"
     },
 
-    -- Install parsers synchronously (only applied to `ensure_installed`)
-    sync_install = false,
+    -- Install synchronously when running headless (installer, CI) so parsers are
+    -- ready before first launch; async in the normal UI.
+    sync_install = #vim.api.nvim_list_uis() == 0,
 
     -- Don't download parsers when opening a buffer: it blocks on network
     -- errors when GitHub is unreachable. Install explicitly with :TSInstall.

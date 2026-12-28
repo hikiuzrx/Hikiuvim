@@ -93,7 +93,15 @@ require("lazy").setup({
     "andweeb/presence.nvim",
 
     -- WakaTime (coding time tracking)
-    { "wakatime/vim-wakatime", lazy = false },
+    -- Only loads when a WakaTime key is configured, so other users aren't prompted.
+    {
+        "wakatime/vim-wakatime",
+        lazy = false,
+        cond = function()
+            return vim.env.WAKATIME_API_KEY ~= nil
+                or vim.uv.fs_stat(vim.fn.expand("~/.wakatime.cfg")) ~= nil
+        end,
+    },
 
     -- Git
     "lewis6991/gitsigns.nvim",

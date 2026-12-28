@@ -557,8 +557,7 @@ nvim/
 │   ├── lazy.lua                 # All plugin declarations (lazy.nvim)
 │   ├── remap.lua                # Global keymaps
 │   ├── options.lua              # Core editor settings (tabs, search, clipboard, etc.)
-│   ├── colors.lua               # Colorscheme + transparent background
-│   └── treesitter.lua           # Treesitter module (loaded via lazy build)
+│   └── colors.lua               # Colorscheme + transparent background
 └── after/plugin/                # Per-plugin configuration, loaded after plugins initialize
     ├── alpha.lua                # Dashboard layout and buttons
     ├── animate.lua              # Animated cursor (smear) + smooth scroll/resize

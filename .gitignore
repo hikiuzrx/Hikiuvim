@@ -1,0 +1,7 @@
+# Treesitter parsers are native binaries compiled per machine
+# (now in ~/.local/share/nvim/treesitter-parsers)
+parsers/
+
+# Local files
+.claude/
+.DS_Store
