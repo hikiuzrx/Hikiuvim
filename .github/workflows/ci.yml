@@ -16,7 +16,7 @@ jobs:
     name: Neovim startup
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Neovim 0.11 and ripgrep
         run: |
@@ -48,6 +48,6 @@ jobs:
     name: Installer lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: shellcheck install.sh
         run: shellcheck install.sh
