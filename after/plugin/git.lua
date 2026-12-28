@@ -19,6 +19,7 @@ neogit.setup({
 
 -- ── git-conflict ───────────────────────────────────────────────────────────
 -- In a conflicted file: co = ours, ct = theirs, cb = both, c0 = none, ]x / [x = next / prev
+---@diagnostic disable-next-line: missing-fields
 require("git-conflict").setup({
     default_mappings = true,
     disable_diagnostics = true,

@@ -50,7 +50,17 @@ require("lazy").setup({
     {
         "saghen/blink.cmp",
         version = "1.*", -- release tag => prebuilt fuzzy-matcher binary
-        dependencies = { "rafamadriz/friendly-snippets" },
+        dependencies = {
+            "rafamadriz/friendly-snippets",
+            "xzbdmw/colorful-menu.nvim",      -- treesitter-highlighted labels/signatures
+            "mikavilpas/blink-ripgrep.nvim",  -- words from the whole project (ripgrep)
+            "Kaiser-Yang/blink-cmp-git",      -- #issues/PRs, @mentions, commits in git messages
+        },
+    },
+    {                                         -- accurate Neovim/plugin Lua API completion
+        "folke/lazydev.nvim",
+        ft = "lua",
+        opts = { library = { { path = "${3rd}/luv/library", words = { "vim%.uv" } } } },
     },
 
     -- Animations
