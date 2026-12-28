@@ -6,7 +6,7 @@
 
 ![Neovim](https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white&labelColor=161616)
 ![Lua](https://img.shields.io/badge/Made%20with-Lua-be95ff?style=for-the-badge&logo=lua&logoColor=white&labelColor=161616)
-![lazy.nvim](https://img.shields.io/badge/lazy.nvim-34%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
+![lazy.nvim](https://img.shields.io/badge/lazy.nvim-37%20plugins-33b1ff?style=for-the-badge&labelColor=161616)
 ![Theme](https://img.shields.io/badge/theme-oxocarbon-ff7eb6?style=for-the-badge&labelColor=161616)
 
 Personal Neovim configuration built on [lazy.nvim](https://github.com/folke/lazy.nvim).  
@@ -215,11 +215,8 @@ Formatters must be installed separately (e.g. `npm i -g prettier`, `pip install 
 
 | Plugin | Purpose |
 |--------|---------|
-| [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) | Completion engine. Aggregates sources and renders the popup. |
-| [cmp-nvim-lsp](https://github.com/hrsh7th/cmp-nvim-lsp) | LSP source (properties, signatures, etc.). |
-| [cmp-buffer](https://github.com/hrsh7th/cmp-buffer) | Words from the current buffer. |
-| [cmp-path](https://github.com/hrsh7th/cmp-path) | Filesystem paths. |
-| [LuaSnip](https://github.com/L3MON4D3/LuaSnip) | Snippet engine required by nvim-cmp. |
+| [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine with a Rust fuzzy matcher (typo-tolerant). Sources: LSP, paths, snippets, buffer words. Shows a docs panel, signature help (`<C-k>`), ghost text, kind icons, and completes `:` commands too. |
+| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection for most languages, expanded by blink.cmp. |
 
 ---
 
@@ -252,6 +249,19 @@ Configured in `after/plugin/markdown.lua`. Three cooperating layers give a GitHu
 |--------|---------|
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git diff signs in the gutter, inline blame (always-on, 300 ms delay), and hunk-level stage/reset/diff. |
 | [vim-fugitive](https://github.com/tpope/vim-fugitive) | Full git interface (`:Git`, `:Gdiff`, `:Gblame`, etc.). |
+| [neogit](https://github.com/NeogitOrg/neogit) | Magit-style git UI: stage, commit, branch, rebase, push, and a log view with a branch graph. |
+| [diffview.nvim](https://github.com/sindrets/diffview.nvim) | Compare branches/commits side by side, file and repo history, and a 3-way merge tool for conflicts. |
+| [git-conflict.nvim](https://github.com/akinsho/git-conflict.nvim) | Highlights conflict markers and resolves them inline (ours / theirs / both / none). |
+| [octo.nvim](https://github.com/pwntester/octo.nvim) | GitHub pull requests inside Neovim: create, list, check out, review, comment, check CI. Uses your `gh` login. |
+
+---
+
+### Animations
+
+| Plugin | Purpose |
+|--------|---------|
+| [smear-cursor.nvim](https://github.com/sphamba/smear-cursor.nvim) | Animated cursor: a short pink trail follows the cursor when it jumps (between lines, windows, and buffers). |
+| [mini.animate](https://github.com/echasnovski/mini.animate) | Smooth scrolling (`<C-d>`, `<C-u>`, search jumps) and window resize animation. |
 
 ---
 
@@ -368,7 +378,7 @@ On startup, if a `.env` file exists in the project root, its variables are loade
 | n | `[d` | Jump to previous diagnostic |
 | n | `]d` | Jump to next diagnostic |
 
-### Completion (nvim-cmp) *(insert mode)*
+### Completion (blink.cmp) *(insert mode)*
 
 | Mode | Key | Action |
 |------|-----|--------|
@@ -378,6 +388,8 @@ On startup, if a `.env` file exists in the project root, its variables are loade
 | i | `<C-Space>` | Force open completion menu |
 | i | `<C-b>` | Scroll docs up |
 | i | `<C-f>` | Scroll docs down |
+| i | `<C-e>` | Close completion menu |
+| i | `<C-k>` | Toggle signature help |
 
 ### Git (gitsigns) *(active in git-tracked files)*
 
@@ -393,6 +405,38 @@ On startup, if a `.env` file exists in the project root, its variables are loade
 | n | `<leader>hd` | Diff this file |
 | n | `<leader>hD` | Diff against previous commit |
 | n | `<leader>tb` | Toggle inline blame |
+
+### Git workflow (Neogit · Diffview · Octo)
+
+| Mode | Key | Action |
+|------|-----|--------|
+| n | `<leader>gg` | Open Neogit status (stage with `s`, commit with `c`, push with `P`, branch with `b`) |
+| n | `<leader>gc` | Commit |
+| n | `<leader>gb` | Switch branch (Telescope) |
+| n | `<leader>gl` | Branch graph across all branches |
+| n | `<leader>gC` | Pick a branch and compare it with HEAD in Diffview |
+| n | `<leader>gd` | Diff the working tree |
+| n | `<leader>gq` | Close Diffview |
+| n | `<leader>gh` | History of the current file |
+| n | `<leader>gH` | History of the whole repo |
+| n | `<leader>gm` | Merge tool: 3-way view of conflicted files (during a merge/rebase) |
+| n | `<leader>gx` | List all conflicts in the quickfix list |
+| n | `<leader>gpc` | Create a pull request |
+| n | `<leader>gpl` | List pull requests |
+| n | `<leader>gps` | Search pull requests |
+| n | `<leader>gpr` | Start a review on the current PR |
+| n | `<leader>gpk` | Show PR checks (CI status) |
+| n | `<leader>gpb` | Open the PR in the browser |
+
+### Merge conflicts (git-conflict) *(active in files with conflict markers)*
+
+| Mode | Key | Action |
+|------|-----|--------|
+| n | `co` | Keep ours (current branch) |
+| n | `ct` | Keep theirs (incoming) |
+| n | `cb` | Keep both |
+| n | `c0` | Keep neither |
+| n | `]x` / `[x` | Next / previous conflict |
 
 ### Markdown (markview)
 
@@ -472,11 +516,13 @@ nvim/
 │   └── treesitter.lua           # Treesitter module (loaded via lazy build)
 └── after/plugin/                # Per-plugin configuration, loaded after plugins initialize
     ├── alpha.lua                # Dashboard layout and buttons
+    ├── animate.lua              # Animated cursor (smear) + smooth scroll/resize
     ├── autopairs.lua            # Auto-close brackets/quotes
-    ├── cmp.lua                  # Completion engine and sources
+    ├── completion.lua           # blink.cmp completion, docs, signature help
     ├── conform.lua              # Format-on-save configuration
     ├── discord.lua              # Discord Rich Presence
     ├── fidget.lua               # LSP progress spinner
+    ├── git.lua                  # Neogit, Diffview, git-conflict, Octo + <leader>g keymaps
     ├── gitsigns.lua             # Git gutter signs and hunk actions
     ├── harpoon.lua              # File marks and quick switching
     ├── lsp.lua                  # Mason + LSP servers + diagnostics
