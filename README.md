@@ -260,8 +260,24 @@ Configured in `after/plugin/markdown.lua`. Three cooperating layers give a GitHu
 
 | Plugin | Purpose |
 |--------|---------|
-| [smear-cursor.nvim](https://github.com/sphamba/smear-cursor.nvim) | Animated cursor: a short pink trail follows the cursor when it jumps (between lines, windows, and buffers). |
-| [mini.animate](https://github.com/echasnovski/mini.animate) | Smooth scrolling (`<C-d>`, `<C-u>`, search jumps) and window resize animation. |
+| [smear-cursor.nvim](https://github.com/sphamba/smear-cursor.nvim) | Animated cursor: the cursor glides to its new position with a short pink trail, on every move (`j`/`k`, jumps, window and buffer switches, insert mode). Tuned for a short tail that doesn't leave afterimages. Toggle with `:SmearCursorToggle`. |
+| [mini.animate](https://github.com/echasnovski/mini.animate) | Smooth scrolling (`<C-d>`, `<C-u>`, search jumps; 1 s ease) and window resize animation (200 ms). Single-line scrolls stay instant. |
+
+<details>
+<summary><b>Tuning the cursor animation</b></summary>
+
+<br/>
+
+Edit `after/plugin/animate.lua`. Two values control the feel:
+
+| Setting | Current | Lower it to… | Raise it to… |
+|---------|---------|--------------|--------------|
+| `stiffness` | `0.5` | glide slower and softer | snap faster |
+| `trailing_stiffness` | `0.4` | get a longer trail | get a shorter, cleaner trail |
+
+Keep `trailing_stiffness` close to `stiffness`: a tail that lags far behind is what causes ghosting.
+
+</details>
 
 ---
 
