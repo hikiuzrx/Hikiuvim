@@ -631,3 +631,9 @@ Releases are cut from tags. Commit messages follow [Conventional Commits](https:
 git tag v1.1.0 && git push origin v1.1.0     # GitHub Actions publishes the release
 git cliff --unreleased                       # preview the notes locally (brew install git-cliff)
 ```
+
+---
+
+## Contributing
+
+Pull requests are welcome. `master` is protected: changes land through a PR that passes CI (Neovim startup check, installer lint, Conventional Commit title) and gets a maintainer review. Start with [CONTRIBUTING.md](CONTRIBUTING.md); please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security issues privately as described in [SECURITY.md](SECURITY.md).

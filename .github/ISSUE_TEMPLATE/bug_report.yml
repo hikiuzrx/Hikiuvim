@@ -1,0 +1,61 @@
+name: 🐛 Bug report
+description: Something is broken or behaves unexpectedly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [existing issues](https://github.com/hikiuzrx/Hikiuvim/issues) first.
+        Security problems? Report them **privately** via [SECURITY.md](https://github.com/hikiuzrx/Hikiuvim/blob/master/SECURITY.md) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the exact error message, if any (`:messages` shows recent ones).
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a .ts file
+        2. Press <leader>gg
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: HIKIUVIM version
+      description: Release tag or commit (`git -C ~/.config/nvim describe --tags --always`)
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: nvim
+    attributes:
+      label: Neovim version
+      description: First line of `nvim --version`
+      placeholder: NVIM v0.11.6
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and terminal
+      placeholder: macOS 15 · Kitty 0.39
+    validations:
+      required: true
+  - type: textarea
+    id: health
+    attributes:
+      label: Relevant :checkhealth output
+      description: e.g. `:checkhealth blink.cmp`, `:checkhealth lazy`, `:checkhealth vim.lsp`
+      render: text

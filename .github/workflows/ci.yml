@@ -1,0 +1,53 @@
+# Checks every pull request (and pushes to master):
+#   - startup:   the config boots in Neovim 0.11 with all pinned plugins and no errors
+#   - installer: install.sh passes shellcheck
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  startup:
+    name: Neovim startup
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Neovim 0.11 and ripgrep
+        run: |
+          curl -fsSL https://github.com/neovim/neovim/releases/download/v0.11.6/nvim-linux-x86_64.tar.gz \
+            | tar -xz -C "$HOME"
+          echo "$HOME/nvim-linux-x86_64/bin" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ripgrep
+
+      - name: Link config
+        run: |
+          mkdir -p "$HOME/.config"
+          ln -s "$GITHUB_WORKSPACE" "$HOME/.config/nvim"
+
+      - name: Install pinned plugins (lazy-lock.json)
+        run: nvim --headless "+Lazy! restore" +qa
+
+      - name: Start Neovim and fail on any error
+        run: |
+          # Open a Lua file so LSP/treesitter/completion autocommands run too.
+          nvim --headless after/plugin/lsp.lua \
+            "+lua vim.defer_fn(function() vim.cmd('qa!') end, 4000)" > startup.log 2>&1 || true
+          cat startup.log
+          if grep -E "^E[0-9]+:|Error|stack traceback" startup.log; then
+            echo "::error::Neovim reported errors during startup"
+            exit 1
+          fi
+
+  installer:
+    name: Installer lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck install.sh
+        run: shellcheck install.sh

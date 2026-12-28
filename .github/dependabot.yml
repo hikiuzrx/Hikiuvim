@@ -1,0 +1,10 @@
+# Keep the GitHub Actions used by CI and releases up to date.
+# (Neovim plugins are updated deliberately via :Lazy update + lazy-lock.json, not by Dependabot.)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

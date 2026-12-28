@@ -142,7 +142,9 @@ v="$(nvim_version)"
 if version_ge "$v" "$MIN_NVIM"; then ok "Neovim $v"
 else echo "Neovim $v is too old (need >= $MIN_NVIM)." >&2; exit 1
 fi
-for t in git rg node; do have "$t" && ok "$t" || warn "$t missing"; done
+for t in git rg node; do
+  if have "$t"; then ok "$t"; else warn "$t missing"; fi
+done
 
 # ---------------------------------------------------------------- version
 latest_release() {
@@ -159,14 +161,16 @@ fi
 
 # ---------------------------------------------------------------- config
 step "Setting up HIKIUVIM $REF in $NVIM_DIR"
-if [ -d "$NVIM_DIR/.git" ] && git -C "$NVIM_DIR" remote get-url origin 2>/dev/null | grep -qi hikiuvim; then
+origin_url="$(git -C "$NVIM_DIR" remote get-url origin 2>/dev/null || true)"
+if [ -d "$NVIM_DIR/.git" ] && grep -qi hikiuvim <<<"$origin_url"; then
   if [ -n "$(git -C "$NVIM_DIR" status --porcelain)" ]; then
     warn "you have local changes in $NVIM_DIR — leaving it as is (commit or stash them, then re-run)"
   elif [ "$EDGE" -eq 1 ]; then
     git -C "$NVIM_DIR" fetch -q origin master
     if git -C "$NVIM_DIR" show-ref -q --verify refs/heads/master; then
-      git -C "$NVIM_DIR" checkout -q master && git -C "$NVIM_DIR" merge -q --ff-only FETCH_HEAD \
-        || warn "could not fast-forward master; leaving as is"
+      if ! { git -C "$NVIM_DIR" checkout -q master && git -C "$NVIM_DIR" merge -q --ff-only FETCH_HEAD; }; then
+        warn "could not fast-forward master; leaving as is"
+      fi
     else
       git -C "$NVIM_DIR" checkout -q -b master FETCH_HEAD
     fi
