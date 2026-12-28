@@ -16,6 +16,8 @@ Type "nvim" Sleep 300ms Enter
 Sleep 4s
 Screenshot assets/raw/dashboard.png
 Sleep 1s
+
+# Telescope: find a file
 Type "f"
 Sleep 1.5s
 Type "lsp"
@@ -24,17 +26,38 @@ Screenshot assets/raw/telescope.png
 Sleep 800ms
 Enter
 Sleep 2.5s
+
+# nvim-tree + LSP (cursor glide is visible on every jump)
 Type " pv"
 Sleep 2s
-Type@120ms "jjjj"
+Type@180ms "jjjj"
 Sleep 1s
 Ctrl+W
 Type "l"
-Sleep 300ms
+Sleep 600ms
 Type "20j"
 Sleep 1.5s
 Screenshot assets/raw/editor.png
 Sleep 500ms
+
+# blink.cmp: highlighted signatures, docs panel, ghost text
+Type "G"
+Sleep 1.2s
+Type "o"
+Sleep 300ms
+Type@110ms "vim.api.nvim_buf_"
+Sleep 3s
+Screenshot assets/raw/completion.png
+Tab
+Sleep 1.2s
+Tab
+Sleep 1.5s
+Escape
+Sleep 400ms
+Type "u"
+Sleep 1.2s
+
+# which-key leader menu
 Type " "
 Sleep 1.8s
 Screenshot assets/raw/whichkey.png
@@ -43,6 +66,26 @@ Escape
 Sleep 500ms
 Type " pv"
 Sleep 800ms
+
+# Neogit: branch graph across all branches
+Type " gl"
+Sleep 3.5s
+Screenshot assets/raw/graph.png
+Type@250ms "jjj"
+Sleep 1s
+Type "q"
+Sleep 1.2s
+
+# Diffview: repo history with side-by-side diffs
+Type " gH"
+Sleep 4s
+Screenshot assets/raw/history.png
+Type@400ms "jj"
+Sleep 2.5s
+Type " gq"
+Sleep 1.2s
+
+# Live grep across the project
 Type " ps"
 Sleep 1.2s
 Type "mason"
@@ -59,6 +102,8 @@ Screenshot assets/raw/grep.png
 Sleep 500ms
 Enter
 Sleep 1.5s
+
+# toggleterm
 Type " t1"
 Sleep 1.5s
 Type "git --no-pager log --oneline --graph -8" Enter

@@ -22,9 +22,9 @@ Theme: [oxocarbon.nvim](https://github.com/nyoom-engineering/oxocarbon.nvim) · 
 
 <div align="center">
 
-<img src="assets/demo.gif" alt="HIKIUVIM live session: dashboard, telescope, nvim-tree, which-key, live grep, terminal" width="100%"/>
+<img src="assets/demo.gif" alt="HIKIUVIM live session: dashboard, Telescope, nvim-tree, blink.cmp completion with docs, which-key, Neogit branch graph, Diffview history, live grep, toggleterm" width="100%"/>
 
-<sub>Dashboard → Telescope find files → nvim-tree + LSP → which-key → live grep → toggleterm</sub>
+<sub>Dashboard → Telescope → nvim-tree + LSP → <b>blink.cmp</b> completion &amp; docs → which-key → <b>Neogit</b> branch graph → <b>Diffview</b> history → live grep → toggleterm<br/>with the animated cursor glide throughout</sub>
 
 </div>
 
